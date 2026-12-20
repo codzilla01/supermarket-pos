@@ -2,31 +2,49 @@ name: Test
 
 on:
   push:
+    branches: ["**"]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freshmart-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   api-tests:
+    name: API, feature, localization and security tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - run: npm test
 
   ui-smoke:
+    name: Headless UI smoke test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # jsdom is a dev-only tool: it is never a runtime dependency of the POS.
+          cache: npm
+      # jsdom is a CI-only tool and is not a runtime dependency.
       - run: npm install --no-save jsdom@24
       - run: npm run test:ui
 
   docker-image:
+    name: Docker build and health check
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build the image
