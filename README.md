@@ -96,7 +96,7 @@ Store settings (name, tax rate, currency, low-stock threshold, register name, lo
 ## Tests and health check
 
 ```bash
-npm test        # 51 tests: API, localization, import/audit/backup/logging, purchasing, profit report, till flow
+npm test        # 58 tests: API, localization, import/audit/backup/logging, purchasing, security, profit report, till flow
 npm run icons   # regenerate public/icons/*.png
 npm run test:ui # optional headless-browser smoke test (needs: npm i --no-save jsdom)
 ```
@@ -228,3 +228,9 @@ Session cookies are `Secure` by default, so terminate TLS in front of the POS. `
 - Run behind a reverse proxy (nginx/Caddy) with **HTTPS** — session cookies are `HttpOnly; SameSite=Lax; Secure` by default. Set `POS_COOKIE_SECURE=false` only for local plain-HTTP development.
 - Multiple named registers may use the same running POS server and database; set a distinct terminal/register ID in Settings on each browser. Do not run multiple Node instances against a shared SQLite file—use a dedicated database/sync service before horizontal scaling.
 - Hardware: receipt printing uses the browser print dialog (thermal-printer friendly CSS included); barcode scanners in keyboard-wedge mode work without drivers.
+
+
+## Commercial and test runbooks
+
+- [Commercial deployment model](docs/COMMERCIAL.md) — current per-installation license boundaries and customer readiness checklist.
+- [Automated test guide](docs/TESTING.md) — API, feature, localization, security, UI, and Docker verification.
