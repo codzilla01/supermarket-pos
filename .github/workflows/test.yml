@@ -24,7 +24,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm test
 
   ui-smoke:
@@ -36,7 +35,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       # jsdom is a CI-only tool and is not a runtime dependency.
       - run: npm install --no-save jsdom@24
       - run: npm run test:ui
